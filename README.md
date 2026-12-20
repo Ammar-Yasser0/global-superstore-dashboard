@@ -17,6 +17,12 @@
 
 **Filters on every page:** year, market, segment, category, ship mode.
 
+![Sales Performance](images/sales.png)
+
+![Customer Analysis](images/customers.png)
+
+![Operations & Shipping](images/shipping.png)
+
 ## Key Findings
 | Finding | Number |
 |---|---|
@@ -32,8 +38,13 @@
 ## DAX Measures (examples)
 Total Sales, Total Profit, Profit Margin %, YoY Growth %, Average Order Value, Revenue per Customer, Orders per Customer, Customer Growth %, Average Shipping Days, On-time Rate.
 
+**Two details that keep the numbers honest:**
+- **Year-over-year with no year selected.** `SAMEPERIODLASTYEAR` compares the whole 2012–2015 range with itself shifted one year back, which inflates growth when the year filter is on "All". The last-year measures find the latest year in the current filter and compare it with the year before, so the cards show the real 2014 → 2015 numbers: sales growth **26.25%**, customer growth **24.72%** (6,113 → 7,624 customers).
+- **Sales by ship date.** The model has an active relationship on Order Date and an inactive one on Ship Date. A measure turns on the Ship Date relationship with `USERELATIONSHIP`, so the report can show what was shipped in a period, not only what was ordered.
+
 ## Files
-- `Global_Store.pbix`: the Power BI report
+- `Global Store.pbix`: the Power BI report
+- `images/`: screenshots of the 4 pages
 - `global_superstore.xlsx`: the source data
 
 ## Tools
